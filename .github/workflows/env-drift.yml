@@ -1,0 +1,19 @@
+name: env-drift
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  env-drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Run straight from the repo root as a module - no pip install needed.
+      - name: Check .env files for drift
+        run: python -m env_drift check .env.*

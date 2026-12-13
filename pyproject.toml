@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "env-drift"
+version = "0.1.0"
+description = "Diff .env files across environments and fail CI on key drift"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "vais-hnav-p" }]
+keywords = ["env", "dotenv", "ci", "drift", "config"]
+classifiers = [
+    "Environment :: Console",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.scripts]
+env-drift = "env_drift.cli:main"
+
+[tool.setuptools]
+packages = ["env_drift"]
